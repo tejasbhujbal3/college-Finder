@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+
+<!-- Navbar -->
+<div id="navbar-container"></div>
+
+<!-- About Us Section -->
+<section class="container my-5">
+  <h2 class="text-center mb-4">About Us</h2>
+  <p>
+    <b>Welcome to Collage Finder</b><br>
+    <b>Helping You Find the Perfect College for Your Future</b><br>
+At Collage Finder, we believe that choosing the right college is one of the most important decisions you'll ever make. Our platform is dedicated to helping students like you navigate the complex landscape of higher education and find the best college that matches your personal goals, academic interests, and financial needs.
+<br>
+Whether you're a high school senior preparing for the next step, a transfer student seeking new opportunities, or someone looking to further your education, we’ve got you covered with all the details you need to make an informed decision.
+<br>
+<b>Why Choose Collage Finder?</b><br>
+<b>Comprehensive College Database</b><br>
+Our platform features detailed profiles of colleges and universities across the country (or globally), so you can compare schools based on key factors such as academic programs, location, tuition fees, campus life, and much more.
+<br>
+<b>Filter and Search Tools</b><br>
+We understand that every student has unique needs. Use our powerful search filters to narrow down your choices based on location, programs of study, campus amenities, extracurricular opportunities, and financial aid options.
+<br>
+<b>Expert College Reviews</b><br>
+Read detailed reviews and ratings from students and alumni who have experienced campus life firsthand. Gain insights into what it's really like to attend a specific college, from academics to social life and career prospects.
+<br>
+<b>Admission Requirements</b><br>
+Easily find up-to-date information on the admission requirements for each college, including application deadlines, standardized test scores, GPA expectations, and more.
+<br>
+<b>Financial Aid & Scholarships</b><br>
+Explore various financial aid opportunities, from scholarships and grants to work-study programs. We provide easy access to funding options so you can plan your college journey without breaking the bank.
+<br>
+<b>Interactive College Tours</b><br>
+Experience the campuses virtually with our interactive college tours. Walk through the campus, explore student housing, and get a feel for the atmosphere before making your final decision.
+<br>
+<b>How We Help You Make Informed Decisions:</b><br>
+<b>Compare Colleges</b><br>
+Use our platform’s comparison tool to evaluate multiple colleges side-by-side. See which schools offer the programs you’re interested in, match your budget, and align with your career goals.
+<br>
+<b>Discover Your Ideal College Fit</b><br>
+Through our personalized quizzes and filters, we help you identify which colleges offer the environment and opportunities that match your academic needs, social preferences, and extracurricular interests.
+<br>
+<b>Access Reliable, Up-to-Date Information</b><br>
+We gather the most accurate and recent data from trusted sources to ensure that every decision you make is based on reliable, fact-based information. Whether it's tuition rates, program availability, or student reviews, you'll always have the facts you need.
+<br>
+<b>Make Your College Search Easier</b><br>
+College hunting can be overwhelming, but we streamline the process. With a user-friendly interface, easy navigation, and all the key details in one place, finding your perfect college is simpler and faster.
+<br>
+<b>Start Your College Search Today!</b><br>
+Ready to take the first step towards your future? Start exploring colleges now by entering your preferences, and we'll help you discover the best options that meet your needs.
+<br>
+<b>Join Our Community</b><br>
+Stay Informed: Sign up for our newsletter to get the latest college rankings, application tips, financial aid advice, and more.<br>
+Follow Us on Social Media: Stay connected with us on [Facebook/Twitter/Instagram] for updates, student success stories, and helpful tips.
+  </p>
+</section>
+
+
+<!-- Load navbar dynamically -->
+<script>
+    // Fetch navbar HTML and insert it into the navbar-container
+    document.addEventListener("DOMContentLoaded", function() {
+      fetch("navbar.html")
+        .then(response => response.text())
+        .then(data => {
+          document.getElementById("navbar-container").innerHTML = data;
+        })
+        .catch(error => console.error("Error loading navbar:", error));
+    });
+  </script>
+</body>
+</html>

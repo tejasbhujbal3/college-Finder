@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>College Finder - Landing Page</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+
+</head>
+<body>
+
+<!-- Navbar -->
+<div id="navbar-container"></div>
+
+
+<section id="home" class="position-relative">
+  <video class="video-banner w-100" autoplay muted loop>
+    <source src="../video/collage1.webm" type="video/webm">
+  </video>
+  <div class="banner-text">
+    <h2>Welcome to College Finder</h2>
+    <p>Your journey to find the best college starts here.</p>
+    
+  </div>
+</section>
+
+     <!-- Footer -->
+  <div class="footer">
+      <p>&copy; 2024 College Finder. All Rights Reserved.</p>
+      <a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a>
+  </div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<!-- Load navbar dynamically -->
+<script>
+  // Fetch navbar HTML and insert it into the navbar-container
+  document.addEventListener("DOMContentLoaded", function() {
+    fetch("navbar.html")
+      .then(response => response.text())
+      .then(data => {
+        document.getElementById("navbar-container").innerHTML = data;
+      })
+      .catch(error => console.error("Error loading navbar:", error));
+  });
+</script>
+</body>
+</html>
+
+
+
+
+
+
+

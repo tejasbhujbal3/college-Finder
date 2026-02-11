@@ -1,0 +1,68 @@
+#home {
+    position: relative;
+    height: 92vh; /* This will make the section take up the full height of the viewport */
+  }
+  
+  .video-banner {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%; /* Makes sure the video covers the entire section */
+    object-fit: cover; /* Ensures the video covers the section without stretching */
+  }
+  
+  .banner-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%); /* Centers the text horizontally and vertically */
+    color: white;
+    text-align: center;
+    font-family: 'Arial', sans-serif;
+  }
+  
+  .banner-text h2 {
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+  }
+  
+  .banner-text p {
+    font-size: 1.2rem;
+    margin-bottom: 20px;
+  }
+  
+  .banner-text a {
+    font-size: 1rem;
+    padding: 10px 20px;
+    background-color: #007bff;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+  }
+  
+  .banner-text a:hover {
+    background-color: #0056b3;
+  }
+
+
+
+  .footer {
+    background-color: #34495e;
+    color: #ecf0f1;
+    text-align: center;
+    padding: 20px;
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+}
+
+.footer a {
+    color: #ecf0f1;
+    text-decoration: none;
+}
+
+.footer a:hover {
+    text-decoration: underline;
+}
+  

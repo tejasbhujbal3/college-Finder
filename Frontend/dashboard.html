@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - College Finder</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Custom Styles for the Page -->
+    <style>
+        body, html {
+            height: 100%;
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f6f7;
+        }
+
+        .navbar {
+            background-color: #2c3e50;
+            height: 80px;
+        }
+
+        .navbar .navbar-brand {
+            font-size: 1.8rem;
+            color: #ecf0f1;
+        }
+
+        .navbar .navbar-text {
+            color: #ecf0f1;
+            font-size: 1.1rem;
+        }
+
+        .navbar .btn {
+            font-size: 1rem;
+        }
+
+        .navbar .search-bar {
+            max-width: 600px;
+            width: 100%;
+            border-radius: 30px;
+            margin-top: 10px;
+        }
+
+        .navbar .form-check-label {
+            font-size: 0.9rem;
+        }
+
+        .table-container {
+            width: 95%;
+            margin: 30px auto;
+            padding: 20px 0;
+            overflow-x: auto;
+        }
+
+        .table {
+            width: 100%;
+            table-layout: fixed;
+            border-spacing: 0;
+        }
+
+        .table th, .table td {
+            padding: 12px;
+            text-align: center;
+            vertical-align: middle;
+            word-wrap: break-word;
+        }
+
+        .table th {
+            background-color: #34495e;
+            color: white;
+        }
+
+        .table tbody tr:nth-child(odd) {
+            background-color: #f4f6f7;
+        }
+
+        .table tbody tr:nth-child(even) {
+            background-color: #ecf0f1;
+        }
+
+        .footer {
+            background-color: #34495e;
+            color: #ecf0f1;
+            text-align: center;
+            padding: 20px;
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+        }
+
+        .footer a {
+            color: #ecf0f1;
+            text-decoration: none;
+        }
+
+        .footer a:hover {
+            text-decoration: underline;
+        }
+
+        .logout-btn {
+            padding: 10px 20px;
+            font-size: 1rem;
+            background-color: #e74c3c;
+            border: none;
+            color: white;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .logout-btn:hover {
+            background-color: #c0392b;
+        }
+
+        .search-btn {
+            background-color: #3498db;
+            color: white;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+
+        .search-btn:hover {
+            background-color: #2980b9;
+        }
+
+        .filter-options {
+            margin-top: 10px;
+            display: flex;
+            align-items: center;
+        }
+
+        .filter-options .form-check {
+            margin-right: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Top Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container-fluid">
+            <!-- User Information on the Left -->
+            <div class="d-flex align-items-center">
+                <span class="navbar-text" id="username" style="font-size: 1.25rem; color: white;"></span>
+            </div>
+    
+            <!-- Search Input (Centered) -->
+            <form class="d-inline-flex mx-auto search-bar" id="search-form" method="get">
+                <input class="form-control form-control-lg me-2" type="search" placeholder="Search for colleges..." aria-label="Search" id="search-query" name="q" style="font-weight: bold;">
+                <button type="button" id="search-btn" class="btn search-btn" style="height: 50px;">Search</button>
+            </form>
+    
+            <!-- Radio Buttons for Filter -->
+            <div class="d-flex align-items-center mx-3 filter-options">
+                <label class="text-white me-2">Filter by:</label>
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" name="filterOptions" id="filterName" value="name">
+                    <label class="form-check-label text-white" for="filterName">
+                        Name
+                    </label>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" name="filterOptions" id="filterLocation" value="location">
+                    <label class="form-check-label text-white" for="filterLocation">
+                        Location
+                    </label>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" name="filterOptions" id="filterExams" value="exams">
+                    <label class="form-check-label text-white" for="filterExams">
+                        Exams Accepted
+                    </label>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" name="filterOptions" id="filterCourses" value="courses">
+                    <label class="form-check-label text-white" for="filterCourses">
+                        Courses Offered
+                    </label>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" name="filterOptions" id="filterCourses" value="Default">
+                    <label class="form-check-label text-white" for="filterCourses">
+                        Default
+                    </label>
+                </div>
+            </div>
+    
+            <!-- Logout Button on the Right -->
+            <div class="d-flex align-items-center">
+                <button class="logout-btn" onclick="logout()">Logout</button>
+            </div>
+        </div>
+    </nav>
+    
+    
+    <!-- Content Area -->
+
+    <!-- Table Container (with scroll) -->
+    <div class="table-container">
+        <!-- Dynamic Table to display the school data -->
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Ranking</th>
+                    <th>Location</th>
+                    <th>Cutoff Rank</th>
+                    <th>Established Year</th>
+                    <th>Student Capacity</th>
+                    <th>Campus Size</th>
+                    <th>Average Placement Package</th>
+                    <th>Exams Accepted</th>
+                    <th>Courses Offered</th>
+                    <th>Details</th>
+                    <th>Website</th>
+                </tr>
+            </thead>
+            <tbody id="school-table-body">
+                <!-- Rows will be added here dynamically using JavaScript -->
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+        <p>&copy; 2024 College Finder. All Rights Reserved.</p>
+        <a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a>
+    </div>
+
+    <!-- Bootstrap JS and dependencies (for interactive components) -->
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.min.js"></script>
+    <script src="./dasboard.js"></script>
+
+    
+</body>
+</html>
